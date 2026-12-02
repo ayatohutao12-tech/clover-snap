@@ -620,3 +620,44 @@ export const DEFAULT_VILLAIN_DECK_IDS = [
   'villain_04', 'villain_23', 'villain_05',
 ];
 
+export function generateRandomMixedDeckIds(size = 12): string[] {
+  const pickRandom = (pool: CardDef[], count: number, used: Set<string>): string[] => {
+    const avail = pool.filter((c) => !used.has(c.id));
+    for (let i = avail.length - 1; i > 0; i -= 1) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [avail[i], avail[j]] = [avail[j], avail[i]];
+    }
+    const chosen = avail.slice(0, count).map((c) => c.id);
+    chosen.forEach((id) => used.add(id));
+    return chosen;
+  };
+
+  const used = new Set<string>();
+  const heroes = ALL_CARDS.filter((c) => c.faction === 'hero');
+  const villains = ALL_CARDS.filter((c) => c.faction === 'villain');
+
+  // Guarantee a mix of both Heroes (MC/Squad) and Villains with a playable curve
+  const lowPool = ALL_CARDS.filter((c) => c.cost <= 2);
+  const midPool = ALL_CARDS.filter((c) => c.cost >= 3 && c.cost <= 4);
+  const highPool = ALL_CARDS.filter((c) => c.cost >= 5);
+
+  const deck: string[] = [
+    ...pickRandom(lowPool, 3, used),
+    ...pickRandom(midPool, 4, used),
+    ...pickRandom(highPool, 3, used),
+  ];
+
+  // Ensure at least 4 heroes and 4 villains in the 12-card team
+  const heroCount = deck.filter((id) => id.startsWith('hero_')).length;
+  const villainCount = deck.filter((id) => id.startsWith('villain_')).length;
+  if (heroCount < 4) deck.push(...pickRandom(heroes, Math.min(size - deck.length, 4 - heroCount), used));
+  if (villainCount < 4 && deck.length < size) {
+    deck.push(...pickRandom(villains, Math.min(size - deck.length, 4 - villainCount), used));
+  }
+  if (deck.length < size) {
+    deck.push(...pickRandom(ALL_CARDS, size - deck.length, used));
+  }
+
+  return deck.slice(0, size);
+}
+

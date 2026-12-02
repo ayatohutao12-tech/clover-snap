@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import { X, Check, Sparkles, Swords, Shield } from 'lucide-react';
-import { ALL_CARDS, DEFAULT_HERO_DECK_IDS, DEFAULT_VILLAIN_DECK_IDS } from '../data/cards';
+import { X, Check, Sparkles, Swords, Shield, Shuffle } from 'lucide-react';
+import { ALL_CARDS, DEFAULT_HERO_DECK_IDS, DEFAULT_VILLAIN_DECK_IDS, generateRandomMixedDeckIds } from '../data/cards';
 import { CardDef, Faction } from '../types/game';
 import { CardView } from './CardView';
 
@@ -36,24 +36,30 @@ export const DeckBuilderModal: React.FC<DeckBuilderModalProps> = ({
         <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-3.5 border-b border-white/10 bg-slate-900/70">
           <div>
             <h2 className="font-display font-bold text-lg text-amber-300 flex items-center gap-2">
-              <Sparkles className="w-5 h-5" /> Grimoire Collection (50 Cards)
+              <Sparkles className="w-5 h-5" /> Card Inventory & Deck (50 Cards)
             </h2>
             <p className="text-xs text-slate-400">
-              Select 12 cards for your battle deck ({selectedIds.length}/12)
+              Mix Heroes & Villains in 1 team! Selected: {selectedIds.length}/12
             </p>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              onClick={() => setSelectedIds(generateRandomMixedDeckIds(12))}
+              className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-500/20 text-amber-300 border border-amber-400/40 hover:bg-amber-500/30 flex items-center gap-1 cursor-pointer"
+            >
+              <Shuffle className="w-3.5 h-3.5" /> Random Mix
+            </button>
             <button
               onClick={() => setSelectedIds(DEFAULT_HERO_DECK_IDS)}
-              className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-sky-500/20 text-sky-300 border border-sky-400/30 hover:bg-sky-500/30 flex items-center gap-1"
+              className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-sky-500/20 text-sky-300 border border-sky-400/30 hover:bg-sky-500/30 flex items-center gap-1 cursor-pointer"
             >
-              <Shield className="w-3.5 h-3.5" /> Clover Heroes
+              <Shield className="w-3.5 h-3.5" /> Heroes
             </button>
             <button
               onClick={() => setSelectedIds(DEFAULT_VILLAIN_DECK_IDS)}
-              className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-rose-500/20 text-rose-300 border border-rose-400/30 hover:bg-rose-500/30 flex items-center gap-1"
+              className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-rose-500/20 text-rose-300 border border-rose-400/30 hover:bg-rose-500/30 flex items-center gap-1 cursor-pointer"
             >
-              <Swords className="w-3.5 h-3.5" /> Dark Triad
+              <Swords className="w-3.5 h-3.5" /> Villains
             </button>
             <button
               onClick={onClose}

@@ -3,12 +3,13 @@ import {
   Flag,
   Layers,
   RotateCcw,
+  Shuffle,
   Trophy,
   Volume2,
   VolumeX,
   X,
 } from 'lucide-react';
-import { DEFAULT_HERO_DECK_IDS, DEFAULT_VILLAIN_DECK_IDS } from './data/cards';
+import { generateRandomMixedDeckIds } from './data/cards';
 import {
   createInitialGameState,
   stageAiMoves,
@@ -29,9 +30,9 @@ import { sfx } from './utils/sfx';
 const sleep = (ms: number) => new Promise((res) => setTimeout(res, ms));
 
 export function App() {
-  const [playerDeckIds, setPlayerDeckIds] = useState<string[]>(DEFAULT_HERO_DECK_IDS);
+  const [playerDeckIds, setPlayerDeckIds] = useState<string[]>(() => generateRandomMixedDeckIds(12));
   const [gameState, setGameState] = useState<GameState>(() =>
-    createInitialGameState(DEFAULT_HERO_DECK_IDS, DEFAULT_VILLAIN_DECK_IDS)
+    createInitialGameState(playerDeckIds, generateRandomMixedDeckIds(12))
   );
   const [selectedHandIdx, setSelectedHandIdx] = useState<number | null>(null);
   const [draggedHandIdx, setDraggedHandIdx] = useState<number | null>(null);
@@ -52,10 +53,11 @@ export function App() {
     setTimeout(() => setSnapBanner(null), 1300);
   };
 
-  const startNewMatch = (customDeckIds?: string[]) => {
+  const startNewMatch = (customDeckIds?: string[], randomize = false) => {
     matchTokenRef.current += 1;
-    const deck = customDeckIds ?? playerDeckIds;
-    setGameState(createInitialGameState(deck, DEFAULT_VILLAIN_DECK_IDS));
+    const deck = randomize ? generateRandomMixedDeckIds(12) : (customDeckIds ?? playerDeckIds);
+    if (randomize) setPlayerDeckIds(deck);
+    setGameState(createInitialGameState(deck, generateRandomMixedDeckIds(12)));
     setSelectedHandIdx(null);
     setDraggedHandIdx(null);
     setPops([]);
@@ -237,9 +239,16 @@ export function App() {
             <button
               onClick={() => setShowDeckModal(true)}
               className="p-2 rounded-xl bg-slate-900/80 hover:bg-slate-800 border border-white/10 text-sky-300 transition cursor-pointer"
-              title="Deck & 50 Cards"
+              title="Card Inventory & Deck (50)"
             >
               <Layers className="w-4 h-4" />
+            </button>
+            <button
+              onClick={() => startNewMatch(undefined, true)}
+              className="p-2 rounded-xl bg-slate-900/80 hover:bg-slate-800 border border-white/10 text-amber-300 transition cursor-pointer"
+              title="New Match + Random Mix Deck (Hero & Villain)"
+            >
+              <Shuffle className="w-4 h-4" />
             </button>
             <button
               onClick={toggleMute}
@@ -251,7 +260,7 @@ export function App() {
             <button
               onClick={() => startNewMatch()}
               className="p-2 rounded-xl bg-slate-900/80 hover:bg-slate-800 border border-white/10 text-slate-300 transition cursor-pointer"
-              title="New Match"
+              title="Restart Match (Same Deck)"
             >
               <RotateCcw className="w-4 h-4" />
             </button>
@@ -429,12 +438,18 @@ export function App() {
                 : '0 CUBES'}
             </div>
 
-            <div className="mt-6 flex items-center gap-3">
+            <div className="mt-6 flex items-center gap-2">
               <button
                 onClick={() => setShowDeckModal(true)}
                 className="flex-1 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-200 transition cursor-pointer"
               >
-                Edit Deck
+                Inventory
+              </button>
+              <button
+                onClick={() => startNewMatch(undefined, true)}
+                className="flex-1 py-2.5 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/40 text-xs font-bold text-sky-200 transition cursor-pointer"
+              >
+                🎲 Random
               </button>
               <button
                 onClick={() => startNewMatch()}
