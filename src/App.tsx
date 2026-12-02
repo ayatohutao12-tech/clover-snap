@@ -292,12 +292,12 @@ export function App() {
                   playable={playable}
                   selected={isSelected}
                   onClick={() => {
-                    if (!playable) {
-                      setZoomedCard({ card });
-                      return;
-                    }
+                    if (!playable) return;
                     sfx.playPick();
                     setSelectedHandIdx(isSelected ? null : idx);
+                  }}
+                  onDoubleClick={() => {
+                    setZoomedCard({ card });
                   }}
                   onDragStart={(e) => {
                     if (!playable) {

@@ -59,10 +59,15 @@ export const LocationLane: React.FC<LocationLaneProps> = ({
               staged={bc.stagedThisTurn}
               justRevealed={bc.justRevealed}
               compact
-              onClick={() => {
+              onClick={(e) => {
                 if (owner === 'player' && bc.stagedThisTurn) {
+                  e.stopPropagation();
                   onUnstageCard(index, bc.instanceId);
-                } else if (bc.revealed) {
+                }
+              }}
+              onDoubleClick={(e) => {
+                if (bc.revealed) {
+                  e.stopPropagation();
                   onInspectCard(bc.card, getCardDisplayPower(bc));
                 }
               }}

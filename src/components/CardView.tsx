@@ -10,7 +10,8 @@ interface CardViewProps {
   playable?: boolean;
   selected?: boolean;
   compact?: boolean;
-  onClick?: () => void;
+  onClick?: (e: React.MouseEvent) => void;
+  onDoubleClick?: (e: React.MouseEvent) => void;
   onMouseEnter?: () => void;
   onDragStart?: (e: React.DragEvent) => void;
 }
@@ -25,6 +26,7 @@ export const CardView: React.FC<CardViewProps> = ({
   selected = false,
   compact = false,
   onClick,
+  onDoubleClick,
   onMouseEnter,
   onDragStart,
 }) => {
@@ -73,6 +75,7 @@ export const CardView: React.FC<CardViewProps> = ({
       draggable={Boolean(onDragStart)}
       onDragStart={onDragStart}
       onClick={onClick}
+      onDoubleClick={onDoubleClick}
       onMouseEnter={onMouseEnter}
       className={`group relative rounded-xl overflow-visible select-none transition-all duration-200 ${sizeClass} ${
         justRevealed ? 'animate-card-reveal' : ''
