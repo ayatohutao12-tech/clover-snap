@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background: radial-gradient(circle at 50% 25%, #161b33 0%, #090b12 75%);
+    color: #f8fafc;
+    overflow-x: hidden;
+    user-select: none;
+  }
+
+  .font-display {
+    font-family: 'Cinzel', Georgia, serif;
+  }
+}
+
+@keyframes floatPop {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.8);
+  }
+  20% {
+    opacity: 1;
+    transform: translateY(-4px) scale(1.1);
+  }
+  80% {
+    opacity: 1;
+    transform: translateY(-14px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-22px) scale(0.95);
+  }
+}
+
+@keyframes cardReveal {
+  0% {
+    transform: rotateY(90deg) scale(0.92);
+    filter: brightness(1.6);
+  }
+  60% {
+    transform: rotateY(-8deg) scale(1.06);
+  }
+  100% {
+    transform: rotateY(0deg) scale(1);
+    filter: brightness(1);
+  }
+}
+
+@keyframes snapPulse {
+  0%, 100% {
+    box-shadow: 0 0 18px rgba(245, 158, 11, 0.45), inset 0 0 10px rgba(245, 158, 11, 0.25);
+  }
+  50% {
+    box-shadow: 0 0 34px rgba(245, 158, 11, 0.85), inset 0 0 18px rgba(245, 158, 11, 0.45);
+  }
+}
+
+.animate-float-pop {
+  animation: floatPop 1.2s ease-out forwards;
+}
+
+.animate-card-reveal {
+  animation: cardReveal 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-snap-pulse {
+  animation: snapPulse 1.8s ease-in-out infinite;
+}
+
+.card-shine {
+  background: linear-gradient(125deg, rgba(255,255,255,0) 35%, rgba(255,255,255,0.16) 50%, rgba(255,255,255,0) 65%);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.5);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.3);
+  border-radius: 9999px;
+}
+
