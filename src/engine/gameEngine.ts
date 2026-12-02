@@ -187,7 +187,7 @@ export function createInitialGameState(
     cubes: 1,
     playerSnapped: false,
     aiSnapped: false,
-    playerEnergy: 1,
+    playerEnergy: 5,
     playerBonusNextTurn: 0,
     aiBonusNextTurn: 0,
     playerHand,
@@ -325,7 +325,7 @@ export function unstagePlayerCard(
 }
 
 export function stageAiMoves(state: GameState): GameState {
-  let aiEnergy = state.turn + state.aiBonusNextTurn;
+  let aiEnergy = state.turn + 4 + state.aiBonusNextTurn;
   if (state.locations.some((l) => l.revealed && l.def.id === 'mana_zone') && state.turn <= 3) {
     // Only on the turn Mana Zone revealed
     const manaLocIdx = state.locations.findIndex((l) => l.def.id === 'mana_zone');

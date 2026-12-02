@@ -383,7 +383,7 @@ export function finalizeTurnAfterReveals(inputState: GameState): {
     state.cubes = 2;
   }
 
-  state.playerEnergy = state.turn + state.playerBonusNextTurn;
+  state.playerEnergy = state.turn + 4 + state.playerBonusNextTurn;
   state.playerBonusNextTurn = 0;
 
   if (state.turn === 2 || state.turn === 3) {
